@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for a/prof donny hoang &middot; high and pathologic myopia research group, nus</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the high myopia cohort work, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Two-Year Fundus Progression in Highly Myopic Eyes in the Aier-SERI High Myopia Adult Cohort Study</i>, Cheong, Jiang, Xu, Htoon, Foo, Lamoureux, Hoang, Lan &amp; Saw, Ophthalmic &amp; Physiological Optics, 2026.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">367 participants, 734 eyes, analysed with generalised estimating equations.<span class="sting">you used GEE, which is the right call. the next tab is what it saved you from.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Most papers in this area quietly treat eyes as independent, and yours does not. I want to start there because the correct choice is usually invisible, and the only way to see what it bought is to do the wrong thing on purpose.</p>
+          <p>Fellow eyes in high myopia are about as correlated as paired measurements get: shared genetics, shared axial elongation history, shared age and shared refractive trajectory. <em>Treating them as independent roughly doubles the apparent sample size while adding far less than double the information</em>, and the standard errors come out too small.</p>
+          <p>The consequence is specifically a false positive problem rather than a bias problem. The point estimates stay about right; it is the confidence intervals that shrink. The next tab simulates a cohort of your shape with no true effect at all and counts how often each method declares one.</p>
+          <p>Your odds ratio of 85.6 for baseline Category 3 lesions is large enough that nothing about clustering threatens it. The ones worth watching are the moderate associations, age at 1.06 per year in particular, where an underestimated standard error is the difference between a finding and a null.</p>
+          <p class="why">the method was right, and showing what it protected against makes the paper harder to dismiss.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">Progression in 4.2% of eyes, concentrated in those already at Category 3.<span class="sting">a threshold for accelerated degeneration, or regression to the mean running the other way?</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The reading you offer, that Categories 0 and 1 stay stable and something accelerates beyond a threshold, is biologically plausible and matches what the atrophy literature suggests.</p>
+          <p>There is a competing explanation worth ruling out, and it is almost the opposite of the usual regression-to-the-mean worry. <em>Progression here is defined as advancement to a higher category or enlargement of existing atrophy, and an eye at Category 0 has no atrophy to enlarge.</em> So the outcome definition itself gives advanced eyes more ways to be counted as progressing, independently of whether their underlying disease moves faster.</p>
+          <p>The way to separate them is a continuous outcome measured the same way in every eye, atrophy area or axial length change rather than category transition. If the threshold effect survives on a continuous scale, it is biology. If it flattens, it was the measurement.</p>
+          <p class="why">the headline claim is a threshold, and the outcome definition could manufacture one.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Axial length at an odds ratio of 1.96 per millimetre.<span class="sting">axial length and spherical equivalent are two measurements of one thing. in one model they fight.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Reporting both the refractive and the biometric predictor is useful, and adjusting for one or the other rather than both is the right instinct.</p>
+          <p>The reason it matters is that in high myopia axial length and spherical equivalent are correlated at something like 0.8 or above. <em>Entering both into one model does not give you their separate contributions, it splits a shared effect between two collinear terms</em>, inflating standard errors and making the coefficients unstable and sometimes sign-flipped against sample resampling.</p>
+          <p>A variance inflation factor on the fitted models would say how much of a problem it is here, and if it is substantial, reporting the two as alternative adjustments, which I believe is what the methods describe, is the honest presentation. A short note saying so would pre-empt the question.</p>
+          <p class="why">collinearity is the most common silent problem in myopia risk models.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate now in R&amp;D at Siemens Healthineers. Your group runs longitudinal imaging cohorts with explicit attention to the statistics, and that combination is what I have been looking for.</p>
+    <p class="lead">My own work has been on the measurement side: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen that ran unattended across a cohort, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>a cohort with nothing in it</h2></div>
+    <p class="mine"><b>There is no effect in the data below.</b> 367 simulated participants, two eyes each, exposure assigned at random, outcome unrelated to it. A correct method should declare significance 5% of the time. <span class="eq">H&#8320; is true in every one of 2000 runs</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated false positive rate when fellow eyes are treated as independent" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="method">
+        <button id="h-naive" aria-pressed="true">eyes as independent</button>
+        <button id="h-gee" aria-pressed="false">clustered by patient</button>
+      </span>
+      <span class="seg" role="group" aria-label="inter-eye correlation">
+        <button id="c-lo" aria-pressed="false">r = 0.3</button>
+        <button id="c-mid" aria-pressed="true">r = 0.7</button>
+        <button id="c-hi" aria-pressed="false">r = 0.9</button>
+      </span>
+      <span class="hint" id="hint">eyes as independent, r = 0.7: the test fires far more often than the 5% it promises.</span>
+    </div>
+    <p class="caveat">Simulation of clustered-data inflation at the shape of the published cohort, 367 participants and 734 eyes, not a reanalysis of it. The null is true in every run: exposure is assigned per participant at random and the outcome does not depend on it. The clustered method uses a cluster-robust standard error, the sandwich estimator that GEE relies on.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>Treating fellow eyes as independent does not bias the effect estimate. It <strong>shrinks the standard error</strong>, which turns into false positives rather than wrong point estimates.</p>
+    <p>The inflation grows with inter-eye correlation, and in high myopia that correlation is near the top of the range, which is where the problem is worst.</p>
+    <p>A cluster-robust standard error, which is what GEE provides, restores the nominal error rate <strong>at essentially no cost</strong>.</p>
+    <p>Large effects are safe either way. The ones to watch are <strong>the moderate associations near the threshold</strong>, which is where most of the interesting findings in this literature live.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI in ADNI.</div></li>
+      <li><span>03</span><div>Comfort with clustered and longitudinal data: GEE, mixed models, and knowing which question each answers.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the high myopia cohort work, and where I could contribute.","Why <b>734 eyes</b> are not 734 independent observations.","Four years of imaging pipelines and cohort statistics."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qPair(); else if(qsel===1) qThr(); else qCol();
+  qx.globalAlpha=1; }
+function qPair(){
+  lab(qx,qw*0.04,qh*0.13,"two eyes, one person",col.ink,11);
+  const rr=rng(11);
+  for(let i=0;i<9;i++){
+    const x=qw*(0.12+ (i%5)*0.19), y=qh*(0.36+Math.floor(i/5)*0.30);
+    qx.strokeStyle=col.rule; qx.lineWidth=1.3;
+    qx.beginPath(); qx.moveTo(x-qw*0.035,y); qx.lineTo(x+qw*0.035,y); qx.stroke();
+    qx.fillStyle=col.accent; qx.globalAlpha=(.25+.75*qm)*0.9;
+    qx.beginPath(); qx.arc(x-qw*0.035,y,3.6,0,Math.PI*2); qx.fill();
+    qx.beginPath(); qx.arc(x+qw*0.035,y,3.6,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  lab(qx,qw*0.04,qh*0.90,"counted as 18. worth rather fewer.",col.accent2,10);
+}
+function qThr(){
+  lab(qx,qw*0.04,qh*0.13,"nothing to enlarge",col.ink,11);
+  const L=qw*0.12,B=qh*0.78,T=qh*0.30;
+  const h=[0.06,0.08,0.22,0.78];
+  const names=["cat 0","cat 1","cat 2","cat 3"];
+  const bw=qw*0.15;
+  for(let i=0;i<4;i++){
+    const x=L+i*(bw*1.35);
+    qx.fillStyle=i===3?col.accent:col.rule; qx.globalAlpha=(.25+.75*qm)*0.75;
+    qx.fillRect(x,B-(B-T)*h[i],bw,(B-T)*h[i]);
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,x+bw/2,B+16,names[i],col.muted,10,"center");
+  }
+  lab(qx,qw*0.04,qh*0.21,"progression rate",col.muted,10);
+  lab(qx,qw*0.04,qh*0.92,"or just more ways to be counted?",col.accent2,10);
+}
+function qCol(){
+  lab(qx,qw*0.04,qh*0.13,"two rulers, one quantity",col.ink,11);
+  const L=qw*0.18,R=qw*0.88,B=qh*0.80,T=qh*0.28; axes(qx,L,R,T,B);
+  const rr=rng(41);
+  for(let i=0;i<70;i++){
+    const t=rr();
+    const x=L+(R-L)*t, y=B-(B-T)*(t*0.88+gauss(rr)*0.06);
+    qx.fillStyle=col.accent2; qx.globalAlpha=(.25+.75*qm)*0.5;
+    qx.beginPath(); qx.arc(x,Math.max(T,Math.min(B,y)),2.6,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  lab(qx,qw*0.5,qh*0.94,"spherical equivalent",col.muted,10,"center");
+  lab(qx,qw*0.04,qh*0.22,"axial length",col.muted,10);
+  lab(qx,L+(R-L)*0.12,T+10,"r > 0.8",col.accent,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, meth=0, rEye=0.70;
+let res={rate:0,zs:[]};
+function recompute(){
+  const r=rng(1066), NP=367, RUNS=2000;
+  let sig=0; const zs=[];
+  for(let run=0;run<RUNS;run++){
+    let sx=0,sy=0,sxy=0,sxx=0,n=0;
+    const perPat=[];
+    for(let i=0;i<NP;i++){
+      const x=r()<0.5?1:0;
+      const pc=gauss(r);
+      const w=Math.sqrt(rEye), w2=Math.sqrt(1-rEye);
+      const e1=w*pc+w2*gauss(r), e2=w*pc+w2*gauss(r);
+      perPat.push({x:x,ys:[e1,e2]});
+      sx+=2*x; sy+=e1+e2; sxy+=x*(e1+e2); sxx+=2*x*x; n+=2;
+    }
+    const mx=sx/n, my=sy/n;
+    const Sxx=sxx-n*mx*mx, Sxy=sxy-n*mx*my;
+    const b=Sxy/(Sxx||1);
+    let rss=0; const resid=[];
+    for(const p of perPat){
+      const rs=[];
+      for(const y of p.ys){ const e=y-(my+b*(p.x-mx)); rs.push(e); rss+=e*e; }
+      resid.push({x:p.x,rs:rs});
+    }
+    const s2=rss/(n-2);
+    let se;
+    if(meth===0){ se=Math.sqrt(s2/(Sxx||1)); }
+    else {
+      let meat=0;
+      for(const p of resid){ let g=0; for(const e of p.rs) g+=(p.x-mx)*e; meat+=g*g; }
+      se=Math.sqrt(meat)/(Sxx||1);
+    }
+    const z=b/(se||1e-9);
+    zs.push(z);
+    if(Math.abs(z)>1.96) sig++;
+  }
+  res={rate:sig/RUNS, zs:zs};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.09,R=cw2*0.60,T=ch2*0.16,B=ch2*0.80;
+  const lo=-5,hi=5,bins=44;
+  const h=new Array(bins).fill(0);
+  for(const z of res.zs){ const b=Math.floor((z-lo)/(hi-lo)*bins); if(b>=0&&b<bins) h[b]++; }
+  const mx=Math.max.apply(null,h)||1, bw=(R-L)/bins;
+  for(let i=0;i<bins;i++){
+    const zc=lo+(hi-lo)*((i+0.5)/bins);
+    const x=L+i*bw, hgt=(h[i]/mx)*(B-T);
+    cx.fillStyle = Math.abs(zc)>1.96?col.accent2:col.rule;
+    cx.globalAlpha = Math.abs(zc)>1.96?0.85:0.45;
+    cx.fillRect(x+1,B-hgt,bw-2,hgt);
+  }
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.rule; cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,B); cx.stroke();
+  [-1.96,1.96].forEach(function(v){
+    const x=L+(R-L)*((v-lo)/(hi-lo));
+    cx.strokeStyle=col.accent; cx.setLineDash([4,3]); cx.lineWidth=1.6;
+    cx.beginPath(); cx.moveTo(x,T-4); cx.lineTo(x,B+4); cx.stroke(); cx.setLineDash([]);
+  });
+  lab(cx,L,T-10,"test statistic across 2000 null runs",col.muted,10);
+  lab(cx,(L+R)/2,B+22,"z",col.muted,10,"center");
+  const rx=R+cw2*0.07;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.080,34))+"px "+MONO;
+  cx.fillStyle = res.rate>0.07?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText((res.rate*100).toFixed(1)+"%", rx, T+28);
+  cx.restore();
+  lab(cx,rx,T+58,"false positive rate",col.ink,10.5);
+  lab(cx,rx,T+80,"should be 5.0%",col.muted,10);
+  lab(cx,rx,T+100,meth===0?"eyes as independent":"clustered by patient",col.muted,10);
+  lab(cx,rx,T+118,"inter-eye r = "+rEye.toFixed(2),col.muted,10);
+  lab(cx,rx,T+144,"no real effect exists",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("h-naive",meth===0); press("h-gee",meth===1);
+  press("c-lo",rEye===0.30); press("c-mid",rEye===0.70); press("c-hi",rEye===0.90);
+  recompute();
+  document.getElementById("hint").textContent =
+    (meth===0?"eyes as independent":"clustered by patient")+", r = "+rEye.toFixed(2)+
+    ": significance declared "+(res.rate*100).toFixed(1)+"% of the time, against a promised 5%.";
+}
+document.getElementById("h-naive").onclick=()=>{meth=0;upd();};
+document.getElementById("h-gee").onclick=()=>{meth=1;upd();};
+document.getElementById("c-lo").onclick=()=>{rEye=0.30;upd();};
+document.getElementById("c-mid").onclick=()=>{rEye=0.70;upd();};
+document.getElementById("c-hi").onclick=()=>{rEye=0.90;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
